@@ -1,0 +1,36 @@
+[
+  {
+    "id": "geoserver:countries",
+    "title": "Countries (WMS)",
+    "kind": "WMS",
+    "url": "https://ahocevar.com/geoserver/wms",
+    "layers": "ne:NE1_HR_LC_SR_W_DR",
+    "transparent": true,
+    "opacity": 0.7,
+    "visible": false,
+    "zIndex": 5
+  },
+  {
+    "id": "geoserver:states_wfs",
+    "title": "USA States (WFS)",
+    "kind": "WFS",
+    "url": "https://ahocevar.com/geoserver/wfs",
+    "typeName": "topp:states",
+    "opacity": 1,
+    "visible": false,
+    "zIndex": 10
+  },
+  {
+    "id": "geosolutions:wmts_topp_states",
+    "title": "GeoSolutions Demo WMTS",
+    "kind": "WMTS",
+    "capabilitiesUrl": "https://tile.geosolutionsgroup.com/geoserver/gwc/service/wmts?REQUEST=GetCapabilities",
+    "layer": "nurc:Arc_Sample",
+    "matrixSet": "EPSG:4326",
+    "format": "image/png",
+    "visible": false,
+    "opacity": 1,
+    "zIndex": 4
+  }
+]
+
