@@ -1,0 +1,4 @@
+:host, .app-shell, .map-area { height: 100%; }
+.app-shell { display: grid; grid-template-columns: 300px 1fr; height: 100%; }
+.sidebar { padding: 0.5rem; background: #f8fafc; border-right: 1px solid #e5e7eb; overflow: auto; }
+.map-area { position: relative; }
