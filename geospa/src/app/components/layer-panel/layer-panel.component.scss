@@ -1,0 +1,13 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.opacity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 240px;
+}

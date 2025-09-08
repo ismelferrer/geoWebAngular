@@ -1,0 +1,59 @@
+<mat-accordion>
+  <mat-expansion-panel *ngFor="let layer of layers">
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{ (layer as any).__cfg?.title }}</mat-panel-title>
+      <mat-panel-description>{{ (layer as any).__cfg?.type | uppercase }}</mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <div class="row">
+      <mat-slide-toggle
+        [checked]="forms[(layer as any).__cfg.id].value.visible"
+        (change)="onToggleVisible(layer, $event.checked)"
+      >
+        Visible
+      </mat-slide-toggle>
+
+      <div class="opacity">
+        <span>Opacidad</span>
+        <mat-slider min="0" max="1" step="0.05"
+          [value]="forms[(layer as any).__cfg.id].value.opacity"
+          (input)="onOpacity(layer, $any($event.value))">
+        </mat-slider>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="['wms','wmst'].includes((layer as any).__cfg.type)">
+      <mat-form-field style="width: 200px;">
+        <mat-label>Estilo</mat-label>
+        <mat-select
+          [value]="forms[(layer as any).__cfg.id].value.style"
+          (selectionChange)="onStyle(layer, $event.value)">
+          <mat-option value="">(default)</mat-option>
+          <mat-option *ngFor="let s of (layer as any).__cfg.styles" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="row" *ngIf="(layer as any).__cfg.type === 'wmst'">
+      <mat-form-field>
+        <mat-label>Fecha inicio</mat-label>
+        <input matInput [matDatepicker]="picker1" [(ngModel)]="forms[(layer as any).__cfg.id].value.timeStart">
+        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Fecha fin</mat-label>
+        <input matInput [matDatepicker]="picker2" [(ngModel)]="forms[(layer as any).__cfg.id].value.timeEnd">
+        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+        <mat-datepicker #picker2></mat-datepicker>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"
+        (click)="onApplyTime(layer, forms[(layer as any).__cfg.id].value.timeStart, forms[(layer as any).__cfg.id].value.timeEnd)">
+        Aplicar tiempo
+      </button>
+    </div>
+  </mat-expansion-panel>
+  
+</mat-accordion>

@@ -1,0 +1,66 @@
+{
+  "geoservers": [
+    {
+      "id": "main",
+      "baseUrl": "https://demo.geo-solutions.it/geoserver",
+      "wmsPath": "/wms",
+      "wfsPath": "/wfs"
+    }
+  ],
+  "layers": [
+    {
+      "id": "osm",
+      "type": "raster",
+      "title": "OpenStreetMap",
+      "source": "osm",
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "topp_states",
+      "type": "wms",
+      "serverId": "main",
+      "workspace": "topp",
+      "name": "states",
+      "title": "States (WMS)",
+      "format": "image/png",
+      "transparent": true,
+      "styles": ["polygon", "population"],
+      "defaultStyle": "polygon",
+      "tiled": true,
+      "visible": true,
+      "opacity": 0.8
+    },
+    {
+      "id": "roads_wfs",
+      "type": "wfs",
+      "serverId": "main",
+      "workspace": "topp",
+      "name": "tasmania_roads",
+      "title": "Tasmania Roads (WFS)",
+      "format": "application/json",
+      "visible": false,
+      "opacity": 1
+    },
+    {
+      "id": "time_raster",
+      "type": "wmst",
+      "serverId": "main",
+      "workspace": "nasa",
+      "name": "MODIS_WMST",
+      "title": "WMST Time Layer",
+      "format": "image/png",
+      "transparent": true,
+      "tiled": false,
+      "styles": [],
+      "defaultStyle": "",
+      "visible": false,
+      "opacity": 0.7,
+      "time": {
+        "enabled": true,
+        "mode": "range",
+        "default": "2020-01-01/2020-12-31"
+      }
+    }
+  ]
+}
