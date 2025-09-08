@@ -1,0 +1,230 @@
+[
+  {
+    "id": "default",
+    "name": "default",
+    "title": "Configuración por Defecto",
+    "description": "Configuración básica con mapas base y capas de ejemplo",
+    "center": [-74.006, 40.7128],
+    "zoom": 10,
+    "projection": "EPSG:3857",
+    "baseLayers": [
+      {
+        "id": "osm",
+        "name": "osm",
+        "title": "OpenStreetMap",
+        "description": "Mapa base de OpenStreetMap",
+        "type": "xyz",
+        "source": "osm",
+        "visible": true,
+        "opacity": 1,
+        "zIndex": 0,
+        "params": {
+          "url": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        },
+        "metadata": {
+          "attribution": "© OpenStreetMap contributors"
+        }
+      },
+      {
+        "id": "arcgis_world_imagery",
+        "name": "World_Imagery",
+        "title": "World Imagery (ArcGIS)",
+        "description": "Imágenes satelitales de alta resolución",
+        "type": "xyz",
+        "source": "arcgis",
+        "visible": false,
+        "opacity": 1,
+        "zIndex": 0,
+        "params": {
+          "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+        },
+        "metadata": {
+          "attribution": "© Esri"
+        }
+      }
+    ],
+    "overlayLayers": [
+      {
+        "id": "geoserver-layers",
+        "name": "geoserver-layers",
+        "title": "Capas GeoServer",
+        "description": "Capas servidas desde GeoServer",
+        "expanded": true,
+        "layers": [
+          {
+            "id": "geoserver_example_layer",
+            "name": "example:layer",
+            "title": "Capa de Ejemplo",
+            "description": "Capa de ejemplo desde GeoServer",
+            "type": "wms",
+            "source": "geoserver",
+            "visible": false,
+            "opacity": 0.8,
+            "zIndex": 10,
+            "params": {
+              "layers": "example:layer",
+              "format": "image/png",
+              "transparent": true,
+              "version": "1.3.0"
+            },
+            "temporal": {
+              "enabled": false,
+              "timeParameter": "time",
+              "timeFormat": "ISO8601",
+              "timeRange": {
+                "start": "2023-01-01T00:00:00Z",
+                "end": "2023-12-31T23:59:59Z"
+              }
+            },
+            "metadata": {
+              "keywords": ["ejemplo", "geoserver"],
+              "abstract": "Esta es una capa de ejemplo para demostrar las capacidades del visor",
+              "attribution": "Datos de ejemplo",
+              "crs": ["EPSG:4326", "EPSG:3857"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "arcgis-layers",
+        "name": "arcgis-layers",
+        "title": "Capas ArcGIS",
+        "description": "Capas servidas desde ArcGIS",
+        "expanded": true,
+        "layers": [
+          {
+            "id": "arcgis_world_boundaries",
+            "name": "World_Boundaries",
+            "title": "Límites Mundiales",
+            "description": "Límites de países y regiones",
+            "type": "wms",
+            "source": "arcgis",
+            "visible": false,
+            "opacity": 0.7,
+            "zIndex": 20,
+            "params": {
+              "serviceUrl": "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer",
+              "layerId": 0,
+              "format": "png32",
+              "transparent": true
+            },
+            "metadata": {
+              "keywords": ["límites", "países", "geografía"],
+              "abstract": "Límites administrativos mundiales",
+              "attribution": "© Esri",
+              "crs": ["EPSG:4326", "EPSG:3857"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "temporal-layers",
+        "name": "temporal-layers",
+        "title": "Capas Temporales",
+        "description": "Capas con componente temporal",
+        "expanded": false,
+        "layers": [
+          {
+            "id": "temporal_weather",
+            "name": "weather:temperature",
+            "title": "Temperatura Global",
+            "description": "Datos de temperatura con variación temporal",
+            "type": "wms",
+            "source": "geoserver",
+            "visible": false,
+            "opacity": 0.6,
+            "zIndex": 30,
+            "params": {
+              "layers": "weather:temperature",
+              "format": "image/png",
+              "transparent": true,
+              "version": "1.3.0"
+            },
+            "temporal": {
+              "enabled": true,
+              "timeParameter": "time",
+              "timeFormat": "ISO8601",
+              "timeRange": {
+                "start": "2023-01-01T00:00:00Z",
+                "end": "2023-12-31T23:59:59Z"
+              },
+              "currentTime": "2023-06-01T12:00:00Z",
+              "timeStep": "P1D"
+            },
+            "metadata": {
+              "keywords": ["clima", "temperatura", "temporal"],
+              "abstract": "Datos de temperatura global con variación diaria",
+              "attribution": "Datos meteorológicos",
+              "crs": ["EPSG:4326", "EPSG:3857"],
+              "legendUrl": "http://localhost:8080/geoserver/wms?service=WMS&version=1.3.0&request=GetLegendGraphic&layer=weather:temperature&format=image/png"
+            }
+          }
+        ]
+      }
+    ],
+    "controls": {
+      "zoom": true,
+      "attribution": true,
+      "scaleLine": true,
+      "mousePosition": true,
+      "fullScreen": true,
+      "overviewMap": false
+    }
+  },
+  {
+    "id": "satellite",
+    "name": "satellite",
+    "title": "Vista Satelital",
+    "description": "Configuración optimizada para imágenes satelitales",
+    "center": [0, 0],
+    "zoom": 2,
+    "projection": "EPSG:3857",
+    "baseLayers": [
+      {
+        "id": "arcgis_world_imagery",
+        "name": "World_Imagery",
+        "title": "World Imagery",
+        "type": "xyz",
+        "source": "arcgis",
+        "visible": true,
+        "opacity": 1,
+        "zIndex": 0,
+        "params": {
+          "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+        }
+      }
+    ],
+    "overlayLayers": [
+      {
+        "id": "reference-layers",
+        "name": "reference-layers", 
+        "title": "Capas de Referencia",
+        "expanded": true,
+        "layers": [
+          {
+            "id": "world_boundaries",
+            "name": "boundaries",
+            "title": "Límites Administrativos",
+            "type": "wms",
+            "source": "arcgis",
+            "visible": true,
+            "opacity": 0.8,
+            "zIndex": 10,
+            "params": {
+              "serviceUrl": "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer",
+              "layerId": 0
+            }
+          }
+        ]
+      }
+    ],
+    "controls": {
+      "zoom": true,
+      "attribution": true,
+      "scaleLine": true,
+      "mousePosition": true,
+      "fullScreen": true,
+      "overviewMap": true
+    }
+  }
+]
